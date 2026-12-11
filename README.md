@@ -58,4 +58,4 @@ Detailed documentation is available in the [`docs/`](./docs) folder:
 - [Feature Status](./docs/04_PROGRESS.md)
 
 ---
-*Developed by [Your Name]*
+*Developed by Maharda Hadizsaka*
