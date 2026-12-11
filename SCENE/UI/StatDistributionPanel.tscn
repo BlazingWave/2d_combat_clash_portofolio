@@ -1,0 +1,156 @@
+[gd_scene format=3 uid="uid://bbw8rlmpv1d20"]
+
+[ext_resource type="Script" uid="uid://c4w50ar3b5hhd" path="res://Scripts/GAMEPLAY/UI/stat_distribution_panel.gd" id="1_panel"]
+
+[node name="StatDistributionPanel" type="PanelContainer" unique_id=1216908747]
+offset_right = 300.0
+offset_bottom = 350.0
+script = ExtResource("1_panel")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1265384813]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderLabel" type="Label" parent="VBoxContainer" unique_id=616378076]
+layout_mode = 2
+text = "STAT DISTRIBUTION"
+horizontal_alignment = 1
+
+[node name="LimitsLabel" type="Label" parent="VBoxContainer" unique_id=1390320082]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_font_sizes/font_size = 12
+text = "MIN 25% / 0.5X | MAX 100% / 2.0X"
+horizontal_alignment = 1
+
+[node name="FreeModeRow" type="HBoxContainer" parent="VBoxContainer" unique_id=484827776]
+layout_mode = 2
+alignment = 1
+
+[node name="FreeModeToggle" type="CheckBox" parent="VBoxContainer/FreeModeRow" unique_id=175442988]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+text = "Free Mode"
+
+[node name="AutoFreeLabel" type="Label" parent="VBoxContainer" unique_id=328847543]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1)
+theme_override_font_sizes/font_size = 11
+text = "(Auto Free Mode Active)"
+horizontal_alignment = 1
+
+[node name="StrRow" type="HBoxContainer" parent="VBoxContainer" unique_id=755956596]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="VBoxContainer/StrRow" unique_id=1311860567]
+custom_minimum_size = Vector2(45, 0)
+layout_mode = 2
+text = "STR"
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/StrRow" unique_id=767769866]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.5
+max_value = 2.0
+step = 0.01
+value = 1.0
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/StrRow" unique_id=1395697038]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+text = "50.0%"
+alignment = 1
+
+[node name="WarningIcon" type="Label" parent="VBoxContainer/StrRow" unique_id=1956164373]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "⚠"
+horizontal_alignment = 1
+
+[node name="RadioSTR" type="CheckBox" parent="VBoxContainer/StrRow" unique_id=78441985]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+
+[node name="ResRow" type="HBoxContainer" parent="VBoxContainer" unique_id=1068767063]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="VBoxContainer/ResRow" unique_id=1683031985]
+custom_minimum_size = Vector2(45, 0)
+layout_mode = 2
+text = "RES"
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/ResRow" unique_id=1440146605]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.5
+max_value = 2.0
+step = 0.01
+value = 1.0
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/ResRow" unique_id=430974588]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+text = "50.0%"
+alignment = 1
+
+[node name="WarningIcon" type="Label" parent="VBoxContainer/ResRow" unique_id=622257938]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "⚠"
+horizontal_alignment = 1
+
+[node name="RadioRES" type="CheckBox" parent="VBoxContainer/ResRow" unique_id=1536842108]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+
+[node name="StaRow" type="HBoxContainer" parent="VBoxContainer" unique_id=1400480939]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="VBoxContainer/StaRow" unique_id=1412202488]
+custom_minimum_size = Vector2(45, 0)
+layout_mode = 2
+text = "STA"
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/StaRow" unique_id=1367989668]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.5
+max_value = 2.0
+step = 0.01
+value = 1.0
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/StaRow" unique_id=872616439]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+text = "50.0%"
+alignment = 1
+
+[node name="WarningIcon" type="Label" parent="VBoxContainer/StaRow" unique_id=980339879]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "⚠"
+horizontal_alignment = 1
+
+[node name="RadioSTA" type="CheckBox" parent="VBoxContainer/StaRow" unique_id=965964754]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+
+[node name="ResetButton" type="Button" parent="VBoxContainer" unique_id=343420679]
+layout_mode = 2
+text = "RESET KE 50/50/50"

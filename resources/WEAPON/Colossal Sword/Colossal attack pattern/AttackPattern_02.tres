@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AttackPattern" format=3 uid="uid://di5p4kho1cb7a"]
+
+[ext_resource type="Script" uid="uid://b2d53t6rpxwsf" path="res://Scripts/CORE/Combat/AttackPattern.gd" id="1_w5evw"]
+
+[resource]
+script = ExtResource("1_w5evw")
+start_angle = 80.0
+end_angle = -60.0
+duration = 0.45
+windup_slide_offset = Vector2(-30, 10)
+windup_slide_duration = 0.2
+swing_slide_offset = Vector2(40, -5)
+swing_slide_duration = 0.1
+windup_skew = -10.0
+windup_scale = Vector2(0.8, 1)
+swing_skew = 10.0
+swing_scale = Vector2(1, 0.8)

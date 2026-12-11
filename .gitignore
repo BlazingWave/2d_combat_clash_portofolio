@@ -1,0 +1,12 @@
+# Godot 4+ specific ignores
+.godot/
+*.tmp
+*.translation
+
+# IDE files
+.vscode/
+.idea/
+
+# OS generated files
+.DS_Store
+Thumbs.db

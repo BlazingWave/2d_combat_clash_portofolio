@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://qgfi73rod350"]
+
+[ext_resource type="Script" uid="uid://cn8p2jqg8jluk" path="res://Scripts/GAMEPLAY/WORLD/ground.gd" id="1_2jtll"]
+[ext_resource type="Texture2D" uid="uid://8lrtkn76ya24" path="res://assets/Ground/DarkGreyTileCompressed.jpg" id="2_f0cjc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]
+size = Vector2(1500, 30)
+
+[node name="Ground" type="StaticBody2D" unique_id=756934574]
+script = ExtResource("1_2jtll")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1344107445]
+z_index = 2
+position = Vector2(0, 10)
+shape = SubResource("RectangleShape2D_ql73s")
+
+[node name="DarkGreyTileCompressed" type="Sprite2D" parent="." unique_id=257567784]
+z_index = 1
+position = Vector2(0, 8)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("2_f0cjc")

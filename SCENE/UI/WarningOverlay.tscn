@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://nghq3xaen1r1"]
+
+[ext_resource type="Script" uid="uid://c50g0adhn2rrs" path="res://Scripts/GAMEPLAY/UI/warning_overlay.gd" id="1_warn"]
+
+[node name="WarningOverlay" type="CanvasLayer" unique_id=1795999917]
+layer = 100
+script = ExtResource("1_warn")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=760752702]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.8)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=265824673]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -80.0
+offset_right = 150.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1411328275]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="PanelContainer/VBoxContainer" unique_id=301999216]
+layout_mode = 2
+text = "Peringatan!"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1489483552]
+layout_mode = 2
+text = "OK"

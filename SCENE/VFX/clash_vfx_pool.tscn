@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ctq4b01c4hq7t"]
+
+[ext_resource type="Script" uid="uid://c0qbukohbptbt" path="res://Scripts/GAMEPLAY/Combat/VFX/clash_vfx_pool.gd" id="1_yqfq4"]
+[ext_resource type="PackedScene" uid="uid://mne0nbc0cmp5" path="res://SCENE/VFX/clash_vfx.tscn" id="2_v6so0"]
+
+[node name="ClashVfxPool" type="Node2D" unique_id=679262329]
+script = ExtResource("1_yqfq4")
+vfx_scene = ExtResource("2_v6so0")
+pool_size = 5

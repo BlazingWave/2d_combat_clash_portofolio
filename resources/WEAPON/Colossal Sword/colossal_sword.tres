@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://cv8j24a74oruf"]
+
+[ext_resource type="Script" uid="uid://b2d53t6rpxwsf" path="res://Scripts/CORE/Combat/AttackPattern.gd" id="1_fsocm"]
+[ext_resource type="Resource" uid="uid://3n78cvnkuh1r" path="res://resources/WEAPON/Colossal Sword/Colossal attack pattern/AttackPattern_01.tres" id="2_etpwe"]
+[ext_resource type="Resource" uid="uid://di5p4kho1cb7a" path="res://resources/WEAPON/Colossal Sword/Colossal attack pattern/AttackPattern_02.tres" id="3_7wweh"]
+[ext_resource type="Resource" uid="uid://1sta0qk6tpdv" path="res://resources/WEAPON/Colossal Sword/Colossal attack pattern/AttackPattern_03.tres" id="4_t2a1e"]
+[ext_resource type="Resource" uid="uid://cccc66pmpb862" path="res://resources/WEAPON/Colossal Sword/Colossal attack pattern/AttackPattern_04.tres" id="5_7cybh"]
+[ext_resource type="Resource" uid="uid://da638k7bpuwtf" path="res://resources/WEAPON/Colossal Sword/Colossal attack pattern/M2AttackPattern_01.tres" id="6_ttne7"]
+[ext_resource type="Script" uid="uid://bf60p55xu0ma3" path="res://Scripts/CORE/Combat/WeaponData.gd" id="6_unwgn"]
+
+[resource]
+script = ExtResource("6_unwgn")
+weapon_name = "Colossal Sword"
+attack_patterns = Array[ExtResource("1_fsocm")]([ExtResource("2_etpwe"), ExtResource("3_7wweh"), ExtResource("4_t2a1e"), ExtResource("5_7cybh")])
+base_attack_force = 30.0
+base_attack_speed = 0.7000000000000001
+base_stamina_cost = 15.0
+base_recovery = 0.9
+m2_attack_patterns = Array[ExtResource("1_fsocm")]([ExtResource("6_ttne7")])
+m2_base_attack_multiplier = 1.5
+m2_base_attack_speed_multiplier = 0.8
+m2_base_recovery_multiplier = 1.8
+m2_base_clash_multiplier = 1.5
+m2_shake_max_amplitude = 2.0
+m2_shake_frequency = 10.0
+m2_label_offset = Vector2(0, -25)
+m2_label_color = Color(0.09019608, 0.08627451, 0.60784316, 1)
+m2_label_font_size = 20
+m2_stamina_cost = 30.0
+m2_base_splash_radius = 120.0
+m2_max_splash_radius = 250.0
+m2_splash_damage_percent = 0.4
+m2_shockwave_duration = 0.4
+m2_shockwave_expand_speed = 1.2
+m2_shockwave_fade_speed = 0.3

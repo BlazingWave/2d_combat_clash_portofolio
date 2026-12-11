@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://da38l6vqyeguk"]
+
+[ext_resource type="Script" uid="uid://bqrr1x0qaxuaf" path="res://Scripts/GAMEPLAY/Combat/VFX/ShockwaveVfx.gd" id="1_shockwave"]
+[ext_resource type="Texture2D" uid="uid://bxagndx15hhc0" path="res://assets/Sprites/VFX/vecteezy_neon-glowing-shape_18795976.png" id="2_texture"]
+
+[node name="ShockwaveVfx" type="Node2D" unique_id=2134739964]
+script = ExtResource("1_shockwave")
+
+[node name="Visual" type="Node2D" parent="." unique_id=1347652310]
+
+[node name="Sprite2D" type="Sprite2D" parent="Visual" unique_id=1624067897]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_texture")

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://mne0nbc0cmp5"]
+
+[ext_resource type="Script" uid="uid://cutru1y2xcrsc" path="res://Scripts/GAMEPLAY/Combat/VFX/clash_vfx.gd" id="1_ni86a"]
+[ext_resource type="Texture2D" uid="uid://cm1j4gncovh1c" path="res://assets/Sprites/VFX/clash test its made by ai (1).png" id="1_wkbn6"]
+
+[node name="ClashVfx" type="Node2D" unique_id=525393509]
+script = ExtResource("1_ni86a")
+flash_duration = 0.4
+flash_alpha_end = 0.2
+
+[node name="Visual" type="Node2D" parent="." unique_id=181067809]
+
+[node name="Sprite2D" type="Sprite2D" parent="Visual" unique_id=404667398]
+z_index = 1
+rotation = -2.0943952
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_wkbn6")

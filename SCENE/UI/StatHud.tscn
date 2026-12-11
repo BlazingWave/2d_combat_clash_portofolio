@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cgg175xrbejk5"]
+
+[ext_resource type="Script" uid="uid://dcqstkdcalww4" path="res://Scripts/GAMEPLAY/UI/stat_hud.gd" id="1_stathud"]
+
+[node name="StatHud" type="CanvasLayer" unique_id=2078085279]
+script = ExtResource("1_stathud")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=799361805]
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 220.0
+offset_bottom = 176.0
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1741505681]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="StrLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1389860610]
+layout_mode = 2
+text = "STR: 50.0%"
+
+[node name="ResLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=1285971427]
+layout_mode = 2
+text = "RES: 50.0%"
+
+[node name="StaLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=375786775]
+layout_mode = 2
+text = "STA: 50.0%"

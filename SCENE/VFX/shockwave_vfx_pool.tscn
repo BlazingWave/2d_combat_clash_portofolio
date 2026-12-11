@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dvd16fafeomrr"]
+
+[ext_resource type="Script" uid="uid://bli1syubiie8t" path="res://Scripts/GAMEPLAY/Combat/VFX/ShockwaveVfxPool.gd" id="1_pool"]
+[ext_resource type="PackedScene" uid="uid://da38l6vqyeguk" path="res://SCENE/VFX/shockwave_vfx.tscn" id="2_scene"]
+
+[node name="ShockwaveVfxPool" type="Node2D" unique_id=1766145931]
+script = ExtResource("1_pool")
+vfx_scene = ExtResource("2_scene")
+pool_size = 4

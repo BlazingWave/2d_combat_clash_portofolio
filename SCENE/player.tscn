@@ -1,0 +1,170 @@
+[gd_scene format=3 uid="uid://ci2ode7w0wrg7"]
+
+[ext_resource type="Script" uid="uid://ih7tm6kviu84" path="res://Scripts/GAMEPLAY/PLAYER/player.gd" id="1_1jxqw"]
+[ext_resource type="Texture2D" uid="uid://nlron57fkfhw" path="res://assets/Sprites/Characters/IMG20260912115619 (1).jpg" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://b6d55j63p0vl7" path="res://Scripts/GAMEPLAY/PLAYER/character_visual.gd" id="2_dw050"]
+[ext_resource type="Texture2D" uid="uid://caftogdcfxpyo" path="res://assets/Sprites/Weapons/image__7_-removebg-preview.png" id="4_b26j0"]
+[ext_resource type="Script" uid="uid://cwmm4g0ao77nj" path="res://Scripts/GAMEPLAY/Stats/PlayerStats.gd" id="5_n7ghd"]
+[ext_resource type="Script" uid="uid://dtp7w85ebc0xu" path="res://Scripts/CORE/Combat/StatDistribution.gd" id="6_w6ksp"]
+[ext_resource type="Script" uid="uid://vu6gnr437c48" path="res://Scripts/GAMEPLAY/UI/Player/PlayerHealth.gd" id="8_dw050"]
+[ext_resource type="PackedScene" uid="uid://cgg175xrbejk5" path="res://SCENE/UI/StatHud.tscn" id="8_w6ksp"]
+[ext_resource type="Script" uid="uid://dhwxy5w6v4uxk" path="res://Scripts/GAMEPLAY/Combat/attack_controller.gd" id="9_vb0rl"]
+[ext_resource type="Resource" uid="uid://cv8j24a74oruf" path="res://resources/WEAPON/Colossal Sword/colossal_sword.tres" id="10_d15jn"]
+[ext_resource type="Script" uid="uid://bq2qrjxt46c4b" path="res://Scripts/GAMEPLAY/UI/stat_bar.gd" id="11_d15jn"]
+[ext_resource type="PackedScene" uid="uid://bbw8rlmpv1d20" path="res://SCENE/UI/StatDistributionPanel.tscn" id="12_1gpr0"]
+[ext_resource type="PackedScene" uid="uid://nghq3xaen1r1" path="res://SCENE/UI/WarningOverlay.tscn" id="13_8wr0p"]
+[ext_resource type="Script" uid="uid://bll4wtmgmoym0" path="res://Scripts/GAMEPLAY/UI/ui_manager.gd" id="14_8wr0p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v0s4m"]
+size = Vector2(60, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sdhfp"]
+custom_solver_bias = 1.0
+size = Vector2(88, 32)
+
+[sub_resource type="Resource" id="Resource_d15jn"]
+script = ExtResource("6_w6ksp")
+metadata/_custom_type_script = "uid://dtp7w85ebc0xu"
+
+[node name="player" type="CharacterBody2D" unique_id=340256286]
+script = ExtResource("1_1jxqw")
+move_speed = 200.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1855064169]
+shape = SubResource("RectangleShape2D_v0s4m")
+
+[node name="CharacterVisual" type="Node2D" parent="." unique_id=1041879104]
+script = ExtResource("2_dw050")
+
+[node name="VisualBackground" type="ColorRect" parent="CharacterVisual" unique_id=2098886760]
+z_index = 1
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+color = Color(0.8662156, 2.117753e-06, 1.347661e-06, 1)
+
+[node name="CharacterImage" type="Sprite2D" parent="CharacterVisual" unique_id=2067272101]
+z_index = 1
+scale = Vector2(0.02, 0.02)
+texture = ExtResource("1_4flbx")
+
+[node name="WeaponHolder" type="Node2D" parent="CharacterVisual" unique_id=1645205986]
+
+[node name="WeaponPivot" type="Node2D" parent="CharacterVisual/WeaponHolder" unique_id=1537749854]
+z_index = 1
+position = Vector2(15, 10)
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterVisual/WeaponHolder/WeaponPivot" unique_id=254681579]
+position = Vector2(35, -35)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("4_b26j0")
+
+[node name="Hitbox" type="Area2D" parent="CharacterVisual/WeaponHolder/WeaponPivot" unique_id=1482156425]
+position = Vector2(45, -38)
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterVisual/WeaponHolder/WeaponPivot/Hitbox" unique_id=1660089079]
+rotation = -0.6981317
+scale = Vector2(0.8, 0.8)
+skew = 1.0140363
+shape = SubResource("RectangleShape2D_sdhfp")
+
+[node name="WeaponVisualPivot" type="Node2D" parent="CharacterVisual/WeaponHolder/WeaponPivot" unique_id=1435358025]
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterVisual/WeaponHolder/WeaponPivot/WeaponVisualPivot" unique_id=1779787989]
+position = Vector2(34, -35)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("4_b26j0")
+
+[node name="PlayerStats" type="Node" parent="." unique_id=650162658]
+script = ExtResource("5_n7ghd")
+stat_distribution = SubResource("Resource_d15jn")
+stamina_penalty_multiplier = 0.7
+
+[node name="PlayerHealth" type="Node" parent="." unique_id=511603955]
+script = ExtResource("8_dw050")
+
+[node name="AttackController" type="Node" parent="." unique_id=1053171087 node_paths=PackedStringArray("weapon_pivot", "character_visual", "player_stats", "hitbox", "weapon_holder", "weapon_visual_pivot")]
+script = ExtResource("9_vb0rl")
+weapon_pivot = NodePath("../CharacterVisual/WeaponHolder/WeaponPivot")
+weapon_data = ExtResource("10_d15jn")
+random_slots = Array[bool]([false, false, false, false, false])
+character_visual = NodePath("../CharacterVisual")
+player_stats = NodePath("../PlayerStats")
+hitbox = NodePath("../CharacterVisual/WeaponHolder/WeaponPivot/Hitbox")
+weapon_holder = NodePath("../CharacterVisual/WeaponHolder")
+weapon_visual_pivot = NodePath("../CharacterVisual/WeaponHolder/WeaponPivot/WeaponVisualPivot")
+debug_print_visual = true
+clash_when_idle = false
+slowdown_enabled = true
+max_angle_reduction = 0.7
+max_slide_reduction = 0.7
+
+[node name="StatBar" type="Node2D" parent="." unique_id=16822270 node_paths=PackedStringArray("hp_source", "stamina_source")]
+z_index = 1
+position = Vector2(0, -35)
+script = ExtResource("11_d15jn")
+debug_enabled = true
+debug_print_interval = 10.0
+health_bar_size = Vector2(60, 5)
+health_pulse_threshold = 0.7
+health_pulse_base_frequency = 0.5
+health_pulse_max_frequency = 3.0
+hp_source = NodePath("../PlayerHealth")
+stamina_source = NodePath("../PlayerStats")
+
+[node name="Border" type="ColorRect" parent="StatBar" unique_id=1603534506]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HealthSection" type="Node2D" parent="StatBar" unique_id=27518510]
+
+[node name="HealthGlow" type="ColorRect" parent="StatBar/HealthSection" unique_id=1313355774]
+z_index = 3
+offset_left = 100.0
+offset_right = 100.0
+color = Color(0.9861718, 0.98375064, 0.9996682, 1)
+
+[node name="HealthBackground" type="ColorRect" parent="StatBar/HealthSection" unique_id=1789834364]
+z_index = 1
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HealthFill" type="ColorRect" parent="StatBar/HealthSection" unique_id=1413642178]
+z_index = 2
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Divider" type="ColorRect" parent="StatBar" unique_id=1420228829]
+z_index = 1
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="StaminaSection" type="Node2D" parent="StatBar" unique_id=398831062]
+
+[node name="StaminaGlow" type="ColorRect" parent="StatBar/StaminaSection" unique_id=905385866]
+z_index = 3
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="StaminaFill" type="ColorRect" parent="StatBar/StaminaSection" unique_id=506939818]
+z_index = 2
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=739846231]
+
+[node name="StatDistributionPanel" parent="UILayer" unique_id=1216908747 node_paths=PackedStringArray("player_stats") instance=ExtResource("12_1gpr0")]
+player_stats = NodePath("../../PlayerStats")
+warning_overlay_scene = ExtResource("13_8wr0p")
+
+[node name="StatHud" parent="UILayer" unique_id=2078085279 node_paths=PackedStringArray("player_stats") instance=ExtResource("8_w6ksp")]
+visible = false
+player_stats = NodePath("../../PlayerStats")
+
+[node name="UIManager" type="Node" parent="UILayer" unique_id=1494981222 node_paths=PackedStringArray("stat_panel", "stat_hud")]
+script = ExtResource("14_8wr0p")
+stat_panel = NodePath("../StatDistributionPanel")
+stat_hud = NodePath("../StatHud")
